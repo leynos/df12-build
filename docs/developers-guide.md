@@ -741,6 +741,10 @@ changing, so the assertion is that the `if` key is absent rather than that it
 holds any particular value. The same suite pins the strict Dafny step, which is
 what stops `make all`'s lenient verification quietly skipping in CI.
 
+`make lint` also runs `yamllint --strict` over every tracked YAML file and
+`actionlint` over the workflows; put yamllint 1.38.0, actionlint and ShellCheck
+on `PATH`.
+
 `make lint` runs the pinned Oxlint rules over the authored module tree in
 `src/`, after Markdown linting and workflow parsing. The configuration in
 `oxlint.config.mjs` applies the supported Unicorn recommended rules and the
